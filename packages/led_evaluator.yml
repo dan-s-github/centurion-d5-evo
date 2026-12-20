@@ -14,7 +14,9 @@ binary_sensor:
       - timing: # Closed
           - OFF for at least 2000ms
         then:
-          - logger.log: "Closed"
+          - logger.log:
+              format: "Closed"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Closed"
@@ -26,7 +28,9 @@ binary_sensor:
       - timing: # Open
           - ON for at least 2000ms
         then:
-          - logger.log: "Open"
+          - logger.log:
+              format: "Open"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Open"
@@ -53,7 +57,9 @@ binary_sensor:
         - ON for 100ms to 200ms
         - OFF for 100ms to 200ms
         then:
-          - logger.log: "Closing"
+          - logger.log:
+              format: "Closing"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Closing"
@@ -72,7 +78,9 @@ binary_sensor:
           - ON for 200ms to 400ms
           - OFF for 200ms to 400ms
         then:
-          - logger.log: "Opening"
+          - logger.log:
+              format: "Opening"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Opening"
@@ -85,7 +93,9 @@ binary_sensor:
           - ON for 200ms to 300ms
           - OFF for 1700ms to 1800ms
         then:
-          - logger.log: "Pillar light override"
+          - logger.log:
+              format: "Pillar light override"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Pillar light override"
@@ -97,7 +107,9 @@ binary_sensor:
           - ON for 200ms to 300ms
           - OFF for 1200ms to 1400ms
         then:
-          - logger.log: "No Mains"
+          - logger.log:
+              format: "No Mains"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "No Mains"
@@ -111,7 +123,9 @@ binary_sensor:
           - ON for 200ms to 300ms
           - OFF for 500ms to 1000ms
         then:
-          - logger.log: "Low Battery"
+          - logger.log:
+              format: "Low Battery"
+              level: INFO
           - text_sensor.template.publish:
               id: status
               state: "Low Battery"

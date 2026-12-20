@@ -25,9 +25,9 @@ esphome:
   name_add_mac_suffix: false
 
 esp32:
-  board: esp32dev
+  variant: esp32
   framework:
-    type: arduino
+    type: esp-idf
 
 # Enable logging
 logger:
@@ -35,9 +35,13 @@ logger:
 
 # Enable Home Assistant API
 api:
+  encryption:
+    key: !secret centurion_d5_evo_api_key
 
 # Allow Over-The-Air updates
 ota:
+  - platform: esphome
+    encryption:
 
 wifi:
   ssid: !secret wifi_ssid

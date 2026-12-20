@@ -49,6 +49,33 @@ This uses esphome to prepare the esp32 on the board for home assistant
 
 6. Use the [centurion-d5-evo.yaml](centurion-d5-evo.yaml) as template to edit your newly created yaml file
 
+    - The template reads these values from `secrets.yaml`, so add them first:
+      - `wifi_ssid`, `wifi_password` and `fallback_hotspot_password`
+      - `centurion_d5_evo_api_key`: copy the existing `api: encryption: key:` value from the adopted yaml file **before** replacing its content. A newly generated key will not match the one on the device.
+    - If the device has no API key yet, generate one (see the [ESPHome API docs](https://esphome.io/components/api/)) and enter it in Home Assistant when it asks for it after the update.
+
+### Updating an Existing Device
+
+Before replacing the yaml of a device that is already running, save its API key and, if it has one, its `ota: password:`.
+
+The template encrypts OTA updates using the API key. How to do the first install depends on what the device is running:
+
+- **OTA encryption already supported** (ESPHome 2026.9.0 or newer with an API key): `Install` as usual.
+- **OTA without encryption**: the upload is refused because the device `did not offer encryption`. Allow a plaintext upload for this one install (needs ESPHome 2026.10.0 or newer in Home Assistant):
+
+    ```yaml
+    ota:
+      - platform: esphome
+        password: "old-ota-password" # only if the device has one
+        encryption:
+          allow_plaintext_upload: true
+    ```
+
+    This first upload is not encrypted, so do it on a network you trust. After it, uploads over the network must be encrypted. Remove `password:` and `allow_plaintext_upload:` again after the install.
+- **No ESPHome OTA** (the upload cannot connect although the device is online, for example when an earlier version of this template with its empty `ota:` block was built with ESPHome 2024.6.0 or newer): flash the device once over USB using the T-U2T adapter.
+
+The fallback hotspot also accepts firmware uploads through its captive portal, without the API key. Use a strong `fallback_hotspot_password`.
+
 
 [lilygo_board]: ./docs/H516-1000-SY.jpg
 [esphome_adopt]: ./docs/esphome_adopt.png
