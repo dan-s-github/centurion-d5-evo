@@ -35,6 +35,7 @@ switch:
   - platform: gpio
     pin:
       number: ${relay_4_pin}
+      ignore_strapping_warning: true # GPIO5 is hard-wired to relay 4 on the T-Relay
     id: relay_4
     icon: "mdi:lock"
     name: "Lock"

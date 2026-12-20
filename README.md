@@ -49,6 +49,18 @@ This uses esphome to prepare the esp32 on the board for home assistant
 
 6. Use the [centurion-d5-evo.yaml](centurion-d5-evo.yaml) as template to edit your newly created yaml file
 
+    - The template reads these values from `secrets.yaml`, so add them first:
+      - `wifi_ssid`, `wifi_password` and `fallback_hotspot_password`
+      - `centurion_d5_evo_api_key`: copy the existing `api: encryption: key:` value from the adopted yaml file **before** replacing its content. A newly generated key will not match the one on the device.
+    - If the device has no API key yet, generate one (see the [ESPHome API docs](https://esphome.io/components/api/)) and enter it in Home Assistant when it asks for it after the update.
+
+### Updating an Existing Device
+
+The template encrypts OTA updates using the API key. If the firmware on the device does not support this yet, the upload is refused with `the device did not offer encryption`. In that case:
+
+1. Remove the `encryption:` line below `ota:` (keep the one below `api:`) and `Install`
+2. Add the line back and `Install` again
+
 
 [lilygo_board]: ./docs/H516-1000-SY.jpg
 [esphome_adopt]: ./docs/esphome_adopt.png
